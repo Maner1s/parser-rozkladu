@@ -15,13 +15,13 @@
 Календар .ics, PDF та пряма інтеграція з Moodle не входять до MVP.
 
 ## Завдання та процес (GitHub Issues)
-- [#1 — ЛР1: паспорт і підтвердження](https://github.com/Maner1s/parser-rozkladu/issues/1) — **Роблю**.
-- [#2 — ЛР1: перевірка Word-розкладу](https://github.com/Maner1s/parser-rozkladu/issues/2) — **Треба зробити**.
-- [#3 — ЛР1: докази](https://github.com/Maner1s/parser-rozkladu/issues/3) — **Треба зробити**.
-- [#4 — ЛР2: інтерв'ю та вимоги](https://github.com/Maner1s/parser-rozkladu/issues/4) — **Треба зробити**.
-- [#5 — ЛР3: моделювання](https://github.com/Maner1s/parser-rozkladu/issues/5) — **Треба зробити**.
-- [#6 — ЛР4: прототип](https://github.com/Maner1s/parser-rozkladu/issues/6) — **Треба зробити**.
-- [#7 — ЛР5: тестування та CSV](https://github.com/Maner1s/parser-rozkladu/issues/7) — **Треба зробити**.
+- [#1 — ЛР1: паспорт і підтвердження](https://github.com/Maner1s/parser-rozkladu/issues/1) — **Закрито (GitHub)**.
+- [#2 — ЛР1: перевірка Word-розкладу](https://github.com/Maner1s/parser-rozkladu/issues/2) — **Закрито (GitHub)**.
+- [#3 — ЛР1: докази](https://github.com/Maner1s/parser-rozkladu/issues/3) — **Закрито (GitHub)**.
+- [#4 — ЛР2: інтерв'ю та вимоги](https://github.com/Maner1s/parser-rozkladu/issues/4) — **Виконано зі слів студента 21.12; Issue відкритий**.
+- [#5 — ЛР3: моделювання](https://github.com/Maner1s/parser-rozkladu/issues/5) — **Виконано зі слів студента 21.12; Issue відкритий**.
+- [#6 — ЛР4: прототип](https://github.com/Maner1s/parser-rozkladu/issues/6) — **Код на feature-гілці; очікує review**.
+- [#7 — ЛР5: тестування та CSV](https://github.com/Maner1s/parser-rozkladu/issues/7) — **Тестування / підготовка CI**.
 
 **Kanban-дошка GitHub Projects:** створюється окремо, колонки «Треба зробити» → «Роблю» → «Готово».
 
@@ -30,3 +30,15 @@
 
 ## Конфіденційність
 У публічний GitHub не додавати офіційний розклад з іменами викладачів, особисті повідомлення, скриншоти погоджень або інші персональні дані.
+
+## Запуск прототипу
+Python 3.12; `python -m pip install -r requirements.txt`; `python make_fixture.py`; `python parser.py data/week1_demo.docx result.csv`.
+Демонстраційний DOCX генерується з публічного знеособленого CSV. Він повторює структуру таблиці Пара/Час/Пн–Сб (два рядки на пару), але не є офіційним розкладом. Курс, Zoom і доступ залишаються порожніми. Друкується JSON-підсумок та список координат для ручної перевірки. Не публікуйте персональні дані.
+
+## Структура
+- `parser.py`: читання DOCX, CSV, звіт про неоднозначності.
+- `make_fixture.py`, `data/week1.csv`: генератор і еталонний знеособлений CSV.
+- `docs/`: відтворюваний локальний конфлікт, результати запуску, чернетка release notes.
+- `CONTRIBUTING.md`: правила workflow. Злиття і тег після review наставника.
+
+Технічна допомога ChatGPT: створення прототипу, перевірки та оформлення. Потрібна власна перевірка студентом і review наставника.

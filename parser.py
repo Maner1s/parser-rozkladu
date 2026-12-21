@@ -54,6 +54,8 @@ def decode(text, group, flows):
     m=matches[0]
     subject=' '.join(full[:m.start()].strip().split())
     tail=full[m.end():].strip().lstrip(',;').strip()
+    if re.fullmatch(r'[А-ЯІЇЄҐA-Z]{2,}-\d{2}-\d+', tail, re.I):
+        raise ValueError('Непозначена група; потрібна ручна перевірка')
     if not subject or len(tail.splitlines())>1: raise ValueError('Неоднозначна назва або викладач')
     return subject,m[1].lower(),tail
 
@@ -78,6 +80,9 @@ def parse_docx(path, group='ІПЗ-26-1', flows=()):
                 cells=[('',top[j])] if merged else [('1',top[j]),('2',bottom[j])]
                 for week,cell in cells:
                     if empty(cell): continue
+                    if cell._tc.grid_span > 1:
+                        review.append({'день':day,'пара':pair,'тиждень':week,'причина':'Горизонтальне об’єднання: день неоднозначний'})
+                        continue
                     try:
                         decoded=decode(cell.text,group,{x.casefold() for x in flows})
                     except ValueError as exc:

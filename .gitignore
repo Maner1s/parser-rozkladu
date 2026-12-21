@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.docx
+data/week1_result.csv
+result.csv

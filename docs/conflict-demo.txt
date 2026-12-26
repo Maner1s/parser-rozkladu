@@ -1,0 +1,23 @@
+$ git merge feature/a
+Auto-merging config.txt
+CONFLICT (content): Merge conflict in config.txt
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU config.txt
+$ cat config.txt
+<<<<<<< HEAD
+csv_encoding=CP1251
+=======
+csv_encoding=UTF-8 BOM
+>>>>>>> feature/a
+$ printf "csv_encoding=UTF-8" > config.txt
+[feature/b c914d38] resolve: preserve UTF-8 per FR-09
+$ git log --graph --oneline --all
+*   c914d38 resolve: preserve UTF-8 per FR-09
+|\  
+| * 5a77f87 change: add BOM
+* | 3f3ddca change: legacy encoding
+|/  
+* a5e1538 base: CSV contract
+$ cat config.txt
+csv_encoding=UTF-8

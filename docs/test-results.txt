@@ -1,0 +1,20 @@
+test_01_week1_reference (test_parser.ParserTests.test_01_week1_reference) ... ok
+test_02_day_pair (test_parser.ParserTests.test_02_day_pair) ... ok
+test_03_weeks (test_parser.ParserTests.test_03_weeks) ... ok
+test_04_merge (test_parser.ParserTests.test_04_merge) ... ok
+test_05_empty_gray (test_parser.ParserTests.test_05_empty_gray) ... ok
+test_06_parse_multiline (test_parser.ParserTests.test_06_parse_multiline) ... ok
+test_07_groups_flows (test_parser.ParserTests.test_07_groups_flows) ... ok
+test_08_ambiguity (test_parser.ParserTests.test_08_ambiguity) ... ok
+test_09_csv_utf8_20 (test_parser.ParserTests.test_09_csv_utf8_20) ... ok
+test_10_invalid_5 (test_parser.ParserTests.test_10_invalid_5) ... ok
+test_11_summary_collision (test_parser.ParserTests.test_11_summary_collision) ... ok
+test_12_performance_deterministic (test_parser.ParserTests.test_12_performance_deterministic) ... ok
+test_13_horizontal_merge (test_parser.ParserTests.test_13_horizontal_merge) ... ok
+test_14_unlabeled_group (test_parser.ParserTests.test_14_unlabeled_group) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.331s
+
+OK
+TC-12 seconds: 0.0158, 0.0206, 0.0141, 0.0158, 0.0182
